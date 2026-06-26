@@ -1,0 +1,76 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: voting-postgres
+
+    environment:
+      POSTGRES_DB: votingdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d votingdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend/Voting.Api
+      dockerfile: Dockerfile
+
+    container_name: voting-api
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+
+    ports:
+      - "5287:8080"
+
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: voting-ui
+
+    depends_on:
+      - api
+
+    ports:
+      - "4200:4200"
+
+    restart: unless-stopped
+
+  tests:
+    build:
+      context: ./tests
+      dockerfile: Dockerfile
+
+    container_name: voting-tests
+
+    depends_on:
+      - api
+      - ui
+
+    environment:
+      FRONTEND_URL: http://ui:4200
+      BACKEND_URL: http://api:8080
+
+volumes:
+  postgres_data:

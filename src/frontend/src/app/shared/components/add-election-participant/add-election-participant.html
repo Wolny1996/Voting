@@ -1,0 +1,65 @@
+<div data-testid="election-participant-dialog" [attr.data-participant-type]="data.type">
+    <h2 mat-dialog-title data-testid="election-participant-dialog-title">Add {{ data.type }}</h2>
+
+    <mat-dialog-content data-testid="election-participant-dialog-content">
+        <form
+            [formGroup]="form"
+            class="election-participant-form"
+            data-testid="election-participant-form"
+        >
+            <mat-form-field appearance="fill" data-testid="election-participant-name-field">
+                <mat-label> Full name </mat-label>
+
+                <input
+                    matInput
+                    formControlName="FullName"
+                    data-testid="election-participant-name-input"
+                />
+
+                @if (form.controls.FullName.hasError('required')) {
+
+                <mat-error data-testid="election-participant-name-required-error">
+                    Full name is required
+                </mat-error>
+
+                } @if (form.controls.FullName.hasError('minlength')) {
+
+                <mat-error data-testid="election-participant-name-minlength-error">
+                    Minimum 5 characters
+                </mat-error>
+
+                } @if (form.controls.FullName.hasError('maxlength')) {
+
+                <mat-error data-testid="election-participant-name-maxlength-error">
+                    Maximum 200 characters
+                </mat-error>
+
+                }
+            </mat-form-field>
+        </form>
+    </mat-dialog-content>
+
+    <mat-dialog-actions class="dialog-actions" data-testid="election-participant-dialog-actions">
+        <button
+            mat-stroked-button
+            type="button"
+            class="action-btn"
+            data-testid="election-participant-close-button"
+            (click)="close()"
+        >
+            Close
+        </button>
+
+        <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            class="action-btn"
+            data-testid="election-participant-save-button"
+            [disabled]="form.invalid"
+            (click)="save()"
+        >
+            Save
+        </button>
+    </mat-dialog-actions>
+</div>

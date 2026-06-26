@@ -1,0 +1,19 @@
+.election-participant-form {
+    width: 100%;
+}
+
+.election-participant-form mat-form-field {
+    width: 100%;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+}
+
+.action-btn {
+    min-width: 7.5rem;
+    border-radius: 0.5rem;
+}

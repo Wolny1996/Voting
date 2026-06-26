@@ -1,0 +1,159 @@
+<section class="participant-lists">
+    <!-- VOTERS -->
+    <mat-card class="participant-card">
+        <div class="participant-card__header">
+            <h2 data-testid="voters-title">Voters</h2>
+
+            <button
+                data-testid="add-voter-button"
+                mat-raised-button
+                color="primary"
+                (click)="addVoter()"
+            >
+                Add
+            </button>
+        </div>
+
+        <table
+            data-testid="voters-table"
+            mat-table
+            [dataSource]="voters()"
+            class="participant-table"
+        >
+            <ng-container matColumnDef="fullName">
+                <th mat-header-cell *matHeaderCellDef>Name</th>
+
+                <td data-testid="voter-name" mat-cell *matCellDef="let voter">
+                    {{ voter.fullName }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="hasVoted">
+                <th mat-header-cell *matHeaderCellDef>Has voted</th>
+
+                <td data-testid="voter-voted-status" mat-cell *matCellDef="let voter">
+                    {{ voter.hasVoted ? 'Yes' : 'No' }}
+                </td>
+            </ng-container>
+
+            <tr
+                data-testid="voter-header-row"
+                mat-header-row
+                *matHeaderRowDef="voterDisplayedColumns"
+            ></tr>
+
+            <tr
+                data-testid="voter-row"
+                mat-row
+                *matRowDef="
+                    let row;
+                    columns: voterDisplayedColumns
+                "
+            ></tr>
+        </table>
+    </mat-card>
+
+    <!-- CANDIDATES -->
+    <mat-card class="participant-card">
+        <div class="participant-card__header">
+            <h2 data-testid="candidates-title">Candidates</h2>
+
+            <button
+                data-testid="add-election_participant-button"
+                mat-raised-button
+                color="primary"
+                (click)="addCandidate()"
+            >
+                Add
+            </button>
+        </div>
+
+        <table
+            data-testid="candidates-table"
+            mat-table
+            [dataSource]="candidates()"
+            class="participant-table"
+        >
+            <ng-container matColumnDef="fullName">
+                <th mat-header-cell *matHeaderCellDef>Name</th>
+
+                <td data-testid="candidate-name" mat-cell *matCellDef="let candidate">
+                    {{ candidate.fullName }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="votes">
+                <th mat-header-cell *matHeaderCellDef>Votes</th>
+
+                <td data-testid="candidate-votes" mat-cell *matCellDef="let candidate">
+                    {{ candidate.numberOfVotes }}
+                </td>
+            </ng-container>
+
+            <tr
+                data-testid="candidate-header-row"
+                mat-header-row
+                *matHeaderRowDef="candidateDisplayedColumns"
+            ></tr>
+
+            <tr
+                data-testid="candidate-row"
+                mat-row
+                *matRowDef="
+                    let row;
+                    columns: candidateDisplayedColumns
+                "
+            ></tr>
+        </table>
+    </mat-card>
+</section>
+
+<mat-divider class="section-divider"></mat-divider>
+
+<section class="vote-section" data-testid="vote-section">
+    <h2 data-testid="vote-section-title">Cast vote</h2>
+
+    <mat-card class="vote-card">
+        <form data-testid="vote-form" [formGroup]="form" (ngSubmit)="castVote()" class="vote-form">
+            <mat-form-field appearance="outline">
+                <mat-label>I am</mat-label>
+
+                <mat-select id="voter-select" data-testid="voter-select" formControlName="VoterId">
+                    @for (voter of availableVoters(); track voter.id) {
+
+                    <mat-option data-testid="voter-option" [value]="voter.id">
+                        {{ voter.fullName }}
+                    </mat-option>
+
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+                <mat-label>I vote for</mat-label>
+
+                <mat-select data-testid="candidate-select" formControlName="CandidateId">
+                    @for (candidate of candidates(); track candidate.id) {
+
+                    <mat-option data-testid="candidate-option" [value]="candidate.id">
+                        {{ candidate.fullName }}
+                    </mat-option>
+
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <button
+                id="cast-vote-button"
+                data-testid="cast-vote-button"
+                mat-raised-button
+                color="primary"
+                type="submit"
+                class="action-button"
+                [disabled]="form.invalid"
+            >
+                Cast vote
+            </button>
+        </form>
+    </mat-card>
+</section>

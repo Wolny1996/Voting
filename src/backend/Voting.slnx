@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Voting.Api/Voting.Api.csproj" />
+  <Project Path="Voting.Tests/Voting.Tests.csproj" />
+</Solution>

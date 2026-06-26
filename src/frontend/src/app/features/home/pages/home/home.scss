@@ -1,0 +1,61 @@
+$card-background: #39516b;
+
+.participant-lists {
+    display: grid;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.participant-card {
+    padding: 0;
+    overflow: hidden;
+
+    &__header {
+        align-items: center;
+        background-color: $card-background;
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem;
+    }
+}
+
+.participant-table {
+    width: 100%;
+}
+
+.action-button,
+.mdc-button {
+    border-radius: 0.5rem;
+}
+
+.section-divider {
+    margin: 2rem 0;
+}
+
+.vote-section {
+    margin-top: 2rem;
+    padding: 2rem;
+}
+
+.vote-section h2 {
+    margin-bottom: 1rem;
+}
+
+.vote-card {
+    background-color: $card-background;
+    padding: 1.5rem;
+}
+
+.vote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.vote-form mat-form-field {
+    width: 100%;
+}
+
+#cast-vote-button {
+    align-self: flex-end;
+}
