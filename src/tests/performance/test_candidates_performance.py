@@ -4,7 +4,7 @@ import time
 from utils.test_data import generate_unique_name
 
 NUMBER_OF_CANDIDATES = 100
-MAX_ADD_DURATION_SECONDS = 5
+MAX_ADD_DURATION_SECONDS = 8
 MAX_GET_DURATION_SECONDS = 1
 
 

@@ -32,6 +32,7 @@ class HomePage:
 
     def open(self) -> None:
         self.page.goto(FRONTEND_URL)
+        self.wait_until_loaded()
 
     def wait_until_loaded(self) -> None:
         expect(
